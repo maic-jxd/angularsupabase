@@ -1,0 +1,45 @@
+<div class="d-flex justify-content-center align-items-center mt-5">
+    <div class="card shadow-lg p-4 border-2" style="width: 100%; max-width: 450px;">
+        <div class="card-body">
+            <!-- Título y subtítulo -->
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-primary">Crear Cuenta</h2>
+                <p class="text-muted">Únete a nuestra comunidad de notas</p>
+            </div>
+
+            <!-- Formulario -->
+            <form [formGroup]="form" (ngSubmit)="register()">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Correo Electrónico</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class="bi bi-envelope"></i></span>
+                        <input type="email" class="form-control border-start-0" placeholder="tu@correo.com"
+                            formControlName="email">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control border-start-0" placeholder="Mínimo 6 caracteres"
+                            formControlName="password">
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg shadow-sm" [disabled]="form.invalid">
+                        <i class="bi bi-person-plus-fill me-2"></i> Registrarse
+                    </button>
+                </div>
+            </form>
+
+            <!-- Enlace para volver al login -->
+            <div class="text-center mt-4">
+                <p class="mb-0 text-muted">¿Ya tienes una cuenta?</p>
+                <a [routerLink]="['/auth/login']" class="text-decoration-none fw-bold text-primary">Inicia sesión
+                    aquí</a>
+            </div>
+        </div>
+    </div>
+</div>
